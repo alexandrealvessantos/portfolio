@@ -50,7 +50,7 @@
   h1 em { color: var(--muted); }
   .lede { font-size: 1.2rem; color: var(--muted); max-width: 40rem; margin-bottom: 2.4rem; }
   .lede strong { color: var(--text); font-weight: 500; }
-  .ctas { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+  .ctas { display: flex; gap: 0.9rem; flex-wrap: wrap; }
   .stack { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
   .stack-label { font-family: var(--mono); font-size: 0.72rem; color: var(--dim); margin-right: 0.4rem; }
   .stack span.chip { font-size: 0.85rem; padding: 0.35rem 0.8rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); }
@@ -68,10 +68,11 @@
   .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
   .about-grid p { color: var(--muted); margin-bottom: 1.1rem; }
   .about-grid p strong { color: var(--text); font-weight: 500; }
-  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .about-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .stat-num.small { font-size: clamp(1.9rem, 3.2vw, 2.5rem); padding-top: 0.5rem; white-space: nowrap; }
   .stat-card { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem; }
-  .stat-num { font-family: var(--serif); font-size: 2.9rem; line-height: 1; margin-bottom: 0.6rem; }
-  .stat-num sup { font-size: 1.3rem; color: var(--accent); vertical-align: top; margin-left: 2px; }
+  .stat-num { font-family: var(--serif); font-size: 3.2rem; line-height: 1; margin-bottom: 0.7rem; color: var(--accent); }
+  .stat-num sup { font-size: 1.4rem; vertical-align: top; margin-left: 2px; }
   .stat-label { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
 
   /* TOOLS (emphasis) */
@@ -170,6 +171,7 @@
   <div class="wrap">
     <a href="#top" class="logo">alexandre<span>.</span>santos</a>
     <ul class="nav-links">
+      <li><a href="#about">About</a></li>
       <li><a href="#tools">Tools</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#skills">Skills</a></li>
@@ -185,95 +187,87 @@
   <div class="wrap">
     <p class="pill">Lifecycle Marketing · CRM · Marketing Automation · Data-Driven Marketing</p>
     <h1>Alexandre<br><em>Santos</em></h1>
-    <p class="lede">Lifecycle Marketing Manager based in Lisbon. I turn customer data into <strong>email, SMS and automation programmes</strong> that people actually want to receive and that the business can measure. Agency, consulting and in-house experience, for brands in travel, retail, telecom and automotive.</p>
+    <p class="lede" style="margin-bottom:1rem;">CRM &amp; Lifecycle Marketing professional based in Lisbon, specialising in marketing automation and data-driven customer journeys. I turn customer data into personalised <strong>email, SMS and automation programmes</strong> that drive engagement, retention and measurable business growth.</p>
+    <p class="lede">With hands-on expertise in Salesforce Marketing Cloud, HubSpot, Klaviyo and Iterable, I bring agency, consulting and in-house experience across multiple industries.</p>
     <div class="ctas">
       <a href="#contact" class="btn btn-primary">Get in touch</a>
       <a href="#experience" class="btn btn-ghost">View experience ↓</a>
-      <a href="cv.pdf" class="btn btn-ghost" download>Download CV</a>
-    </div>
-    <div class="stack">
-      <span class="stack-label">WORKS IN</span>
-      <span class="chip">Salesforce Marketing Cloud</span>
-      <span class="chip">HubSpot</span>
-      <span class="chip">Klaviyo</span>
-      <span class="chip">Iterable</span>
-      <span class="chip">Power BI</span>
-      <span class="chip">Google Analytics</span>
-      <span class="chip">Spreadsheets</span>
-      <span class="chip">Salesforce</span>
-      <span class="chip">Jira</span>
-      <span class="chip">Confluence</span>
     </div>
   </div>
   <span class="scroll">SCROLL</span>
 </header>
 
+<!-- ABOUT -->
+<section id="about" class="alt">
+  <div class="wrap">
+    <p class="sec-label">About</p>
+    <div class="about-grid">
+      <div class="reveal">
+        <h2>Marketing roots.<br><em>Data-driven delivery.</em></h2>
+        <p>I studied marketing, advertising and communication, and found my place where marketing meets technology. My focus is turning business requirements into transactional and commercial marketing campaigns, backed by solid data and technical know-how.</p>
+        <p>Based in Lisbon, working across European and global markets.</p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card"><div class="stat-num">4+</div><div class="stat-label">Years in CRM and marketing automation</div></div>
+        <div class="stat-card"><div class="stat-num">4<span style="font-size:0.55em;">×</span></div><div class="stat-label">Certified in Salesforce and HubSpot</div></div>
+        <div class="stat-card"><div class="stat-num small">B2B<span style="font-size:0.5em;">+</span>B2C</div><div class="stat-label">CRM and lifecycle experience on both sides</div></div>
+        <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Perspectives: agency, consulting and client-side</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- TOOLS -->
 <section id="tools">
   <div class="wrap">
     <p class="sec-label">Tools</p>
-    <h2>The platforms I work in.</h2>
+    <h2>The tools behind my work.</h2>
     <p class="sec-intro">The marketing automation platforms I've used in real programmes, plus the tools I use for reporting and for working with the wider team.</p>
     <div class="tools">
       <div class="tool main reveal">
         <div class="tool-mark" style="background: rgba(0,161,224,0.14); color: #4cc3f0;">SFMC</div>
         <h3>Salesforce Marketing Cloud</h3>
         <p>Four years in it. Journey Builder, Automation Studio, SQL in Data Extensions, AMPscript, Content Builder, CloudPages and Data Cloud segments. Certified Email Specialist.</p>
-        <div class="where">VML · BCA Europe · Wise Pirates</div>
       </div>
       <div class="tool main reveal">
         <div class="tool-mark" style="background: rgba(110,90,240,0.16); color: #a596ff;">ITR</div>
         <h3>Iterable</h3>
         <p>Journeys, behavioural segments, Handlebars templates, catalog data and holdout tests for three brands and 33 locales.</p>
-        <div class="where">Auto Europe Group</div>
       </div>
       <div class="tool reveal">
         <div class="tool-mark" style="background: rgba(255,122,89,0.15); color: #ff8f72;">HS</div>
         <h3>HubSpot</h3>
         <p>Workflows, lists and CRM setup for client projects. Email and SMS journeys built on email best practices, plus reporting on how they performed. HubSpot certified.</p>
-        <div class="where">Wise Pirates</div>
       </div>
       <div class="tool reveal">
         <div class="tool-mark" style="background: rgba(240,240,240,0.08); color: #e6e6e6;">KL</div>
         <h3>Klaviyo</h3>
         <p>Flows and segmented campaigns for e-commerce clients, built on Shopify store data.</p>
-        <div class="where">Wise Pirates</div>
       </div>
       <div class="tool reveal">
         <div class="tool-mark" style="background: rgba(242,200,17,0.14); color: #f2c811;">PBI</div>
         <h3>Power BI</h3>
         <p>Channel reporting: bookings, revenue and campaign performance, compared year on year.</p>
-        <div class="where">Auto Europe Group</div>
       </div>
       <div class="tool reveal">
         <div class="tool-mark" style="background: rgba(232,113,10,0.15); color: #f39a4a;">GA</div>
         <h3>Google Analytics</h3>
         <p>Following email traffic through to the site and checking what it converts into.</p>
-        <div class="where">Across roles</div>
       </div>
-      <div class="tool reveal">
-        <div class="tool-mark" style="background: rgba(52,168,83,0.15); color: #5fc77f;">XLS</div>
-        <h3>Spreadsheets</h3>
-        <p>Excel and Google Sheets for campaign plans, test results and quick analysis before anything goes into a dashboard.</p>
-        <div class="where">Every role</div>
-      </div>
-      <div class="tool reveal">
+      <div class="tool main reveal">
         <div class="tool-mark" style="background: rgba(0,161,224,0.10); color: #7fd3f5;">SF</div>
-        <h3>Salesforce (core CRM)</h3>
-        <p>Some hands-on work in core Salesforce alongside Marketing Cloud: the CRM data and records that feed the campaigns.</p>
-        <div class="where">Alongside SFMC</div>
+        <h3>Salesforce CRM &amp; Data Cloud</h3>
+        <p>Some hands-on work in core Salesforce alongside Marketing Cloud: the CRM data and records that feed the campaigns, plus Data Cloud to build the segments used in Marketing Cloud.</p>
       </div>
       <div class="tool reveal">
         <div class="tool-mark" style="background: rgba(38,132,255,0.15); color: #6aa8ff;">JR</div>
         <h3>Jira</h3>
         <p>Tracking campaign and platform tasks with marketing and development teams.</p>
-        <div class="where">Team workflow</div>
       </div>
       <div class="tool reveal">
         <div class="tool-mark" style="background: rgba(23,92,200,0.18); color: #8db4f0;">CF</div>
         <h3>Confluence</h3>
         <p>Campaign briefs, process notes and platform documentation.</p>
-        <div class="where">Team workflow</div>
       </div>
     </div>
   </div>
@@ -289,7 +283,6 @@
         <div>
           <div class="xp-role">Lifecycle Marketing Manager</div>
           <p class="xp-desc">Lifecycle email and CRM for Auto Europe, DriveAway and Car Rental 8 in 33 locales, with a database of around 3 million contacts. Automated journeys, segmentation by booking history, dynamic emails, A/B and holdout tests, B2B emails for travel agents and Power BI reporting. Email marketing bookings are up 20% year on year.</p>
-          <div class="tags"><span class="tag accent">Iterable</span><span class="tag accent">Power BI</span><span class="tag">Handlebars</span><span class="tag">Segmentation</span><span class="tag">Holdout tests</span><span class="tag">B2B</span><span class="tag">Deliverability</span></div>
         </div>
       </div>
       <div class="xp-row reveal">
@@ -297,7 +290,6 @@
         <div>
           <div class="xp-role">Marketing Automation Consultant</div>
           <p class="xp-desc">Consultancy work for brands including Purina (Nestlé), NOS, Perfumes &amp; Companhia, Grupo Brodheim, UVA, Saccor and Pluricosmética. Email, SMS and push journeys, SQL segmentation, AMPscript emails and reporting dashboards, across three platforms.</p>
-          <div class="tags"><span class="tag accent">Marketing Cloud</span><span class="tag accent">HubSpot</span><span class="tag accent">Klaviyo</span><span class="tag">SQL</span><span class="tag">AMPscript</span><span class="tag">Dashboards</span></div>
         </div>
       </div>
       <div class="xp-row reveal">
@@ -305,7 +297,6 @@
         <div>
           <div class="xp-role">Marketing Cloud Specialist</div>
           <p class="xp-desc">In-house SFMC specialist supporting marketing teams in several European countries. Journeys, automated flows, landing pages, audience lists in SQL and Data Cloud, and templates per market.</p>
-          <div class="tags"><span class="tag accent">Marketing Cloud</span><span class="tag accent">Data Cloud</span><span class="tag">Journey Builder</span><span class="tag">SQL</span><span class="tag">Landing pages</span></div>
         </div>
       </div>
       <div class="xp-row reveal">
@@ -313,7 +304,6 @@
         <div>
           <div class="xp-role">Senior Campaign Specialist</div>
           <p class="xp-desc">Agency side. CRM and automation campaigns for Volvo, IOC and Adidas, built in Journey Builder and Automation Studio, with QA and A/B testing on each campaign.</p>
-          <div class="tags"><span class="tag accent">Marketing Cloud</span><span class="tag">Journey Builder</span><span class="tag">Automation Studio</span><span class="tag">AMPscript</span><span class="tag">HTML</span></div>
         </div>
       </div>
     </div>
@@ -332,7 +322,7 @@
       <div class="skill-group reveal"><div class="skill-icon">⚖</div><h3>Reporting &amp; Analysis</h3>
         <div class="skill-item">Reporting &amp; KPI dashboards</div><div class="skill-item">Business analysis</div><div class="skill-item">YoY performance</div><div class="skill-item">A/B testing</div><div class="skill-item">Holdout groups</div></div>
       <div class="skill-group reveal"><div class="skill-icon">⌘</div><h3>Data, Code &amp; Platforms</h3>
-        <div class="skill-item">SQL in SFMC Data Extensions</div><div class="skill-item">AMPscript (SFMC)</div><div class="skill-item">Handlebars &amp; catalogs (Iterable)</div><div class="skill-item">Data Cloud segments</div><div class="skill-item">HubSpot workflows &amp; lists</div><div class="skill-item">Klaviyo flows &amp; Shopify data</div><div class="skill-item">HTML / CSS &amp; MJML</div></div>
+        <div class="skill-item">SQL</div><div class="skill-item">AMPscript (SFMC)</div><div class="skill-item">Email personalization</div><div class="skill-item">Data Cloud segments</div><div class="skill-item">HubSpot workflows &amp; lists</div><div class="skill-item">Klaviyo flows &amp; Shopify data</div><div class="skill-item">HTML / CSS &amp; MJML</div></div>
       <div class="skill-group reveal"><div class="skill-icon">◎</div><h3>Marketing Strategy</h3>
         <div class="skill-item">Lifecycle planning</div><div class="skill-item">Customer engagement &amp; retention</div><div class="skill-item">Audience strategy</div><div class="skill-item">Multi-market communications</div><div class="skill-item">Campaign performance optimisation</div></div>
       <div class="skill-group reveal"><div class="skill-icon">✓</div><h3>Campaign Operations</h3>
@@ -352,28 +342,28 @@
 
     <p class="group-title">AUTO EUROPE GROUP</p>
     <div class="brands">
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(79,160,255,0.14); color:#6fb0ff;">AE</span><span class="arrow">↗</span></div><div class="brand-name">Auto Europe</div><div class="brand-sector">Travel · Car rental · Global</div><div class="tags"><span class="tag">Iterable</span><span class="tag">Lifecycle</span></div></div>
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(255,170,60,0.14); color:#ffb85c;">DA</span><span class="arrow">↗</span></div><div class="brand-name">DriveAway</div><div class="brand-sector">Travel · Car rental · AU/NZ</div><div class="tags"><span class="tag">Iterable</span><span class="tag">Lifecycle</span></div></div>
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(230,80,90,0.14); color:#f07a84;">CR8</span><span class="arrow">↗</span></div><div class="brand-name">Car Rental 8</div><div class="brand-sector">Travel · Car rental</div><div class="tags"><span class="tag">Iterable</span><span class="tag">Lifecycle</span></div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(79,160,255,0.14); color:#6fb0ff;">AE</span><span class="arrow">↗</span></div><div class="brand-name">Auto Europe</div><div class="brand-sector">Travel · Car rental · Global</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(255,170,60,0.14); color:#ffb85c;">DA</span><span class="arrow">↗</span></div><div class="brand-name">DriveAway</div><div class="brand-sector">Travel · Car rental · AU/NZ</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(230,80,90,0.14); color:#f07a84;">CR8</span><span class="arrow">↗</span></div><div class="brand-name">Car Rental 8</div><div class="brand-sector">Travel · Car rental</div></div>
     </div>
 
     <p class="group-title">WISE PIRATES CLIENTS</p>
     <div class="brands">
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(80,200,170,0.14); color:#5fd6b8;">NOS</span><span class="arrow">↗</span></div><div class="brand-name">NOS</div><div class="brand-sector">Telecom · Portugal</div><div class="tags"><span class="tag">CRM</span><span class="tag">Automation</span></div></div>
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(180,100,180,0.15); color:#d08ad0;">P&amp;C</span><span class="arrow">↗</span></div><div class="brand-name">Perfumes &amp; Companhia</div><div class="brand-sector">Beauty retail · Portugal</div><div class="tags"><span class="tag">CRM</span><span class="tag">Automation</span></div></div>
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(200,160,110,0.15); color:#d9b88a;">GB</span><span class="arrow">↗</span></div><div class="brand-name">Grupo Brodheim</div><div class="brand-sector">Footwear retail · Portugal</div><div class="tags"><span class="tag">CRM</span><span class="tag">Automation</span></div></div>
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(150,110,220,0.15); color:#b597f0;">UVA</span><span class="arrow">↗</span></div><div class="brand-name">UVA</div><div class="brand-sector">Online wine shop · Portugal</div><div class="tags"><span class="tag">CRM</span><span class="tag">Automation</span></div></div>
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(240,120,80,0.14); color:#f39a78;">SAC</span><span class="arrow">↗</span></div><div class="brand-name">Saccor</div><div class="brand-sector">Fashion · Portugal</div><div class="tags"><span class="tag">CRM</span><span class="tag">Automation</span></div></div>
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(240,150,190,0.14); color:#f3a5c6;">PLU</span><span class="arrow">↗</span></div><div class="brand-name">Pluricosmética</div><div class="brand-sector">Cosmetics · Portugal</div><div class="tags"><span class="tag">CRM</span><span class="tag">Automation</span></div></div>
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(220,60,60,0.14); color:#f07878;">PUR</span><span class="arrow">↗</span></div><div class="brand-name">Purina</div><div class="brand-sector">Pet care · Nestlé</div><div class="tags"><span class="tag">CRM</span><span class="tag">Automation</span></div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(80,200,170,0.14); color:#5fd6b8;">NOS</span><span class="arrow">↗</span></div><div class="brand-name">NOS</div><div class="brand-sector">Telecom · Portugal</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(180,100,180,0.15); color:#d08ad0;">P&amp;C</span><span class="arrow">↗</span></div><div class="brand-name">Perfumes &amp; Companhia</div><div class="brand-sector">Beauty retail · Portugal</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(200,160,110,0.15); color:#d9b88a;">GB</span><span class="arrow">↗</span></div><div class="brand-name">Grupo Brodheim</div><div class="brand-sector">Footwear retail · Portugal</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(150,110,220,0.15); color:#b597f0;">UVA</span><span class="arrow">↗</span></div><div class="brand-name">UVA</div><div class="brand-sector">Online wine shop · Portugal</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(240,120,80,0.14); color:#f39a78;">SAC</span><span class="arrow">↗</span></div><div class="brand-name">Saccor</div><div class="brand-sector">Fashion · Portugal</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(240,150,190,0.14); color:#f3a5c6;">PLU</span><span class="arrow">↗</span></div><div class="brand-name">Pluricosmética</div><div class="brand-sector">Cosmetics · Portugal</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(220,60,60,0.14); color:#f07878;">PUR</span><span class="arrow">↗</span></div><div class="brand-name">Purina</div><div class="brand-sector">Pet care · Nestlé</div></div>
     </div>
 
     <p class="group-title">BCA EUROPE &amp; VML</p>
     <div class="brands">
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(255,200,60,0.13); color:#ffd166;">BCA</span><span class="arrow">↗</span></div><div class="brand-name">BCA Europe</div><div class="brand-sector">Automotive · Europe</div><div class="tags"><span class="tag">Marketing Cloud</span><span class="tag">Data Cloud</span></div></div>
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(120,160,220,0.14); color:#9bbcf0;">VOL</span><span class="arrow">↗</span></div><div class="brand-name">Volvo</div><div class="brand-sector">Automotive</div><div class="tags"><span class="tag">Marketing Cloud</span><span class="tag">Journeys</span></div></div>
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(240,240,240,0.08); color:#e6e6e6;">ADI</span><span class="arrow">↗</span></div><div class="brand-name">Adidas</div><div class="brand-sector">Sportswear</div><div class="tags"><span class="tag">Marketing Cloud</span><span class="tag">Campaigns</span></div></div>
-      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(70,150,230,0.14); color:#74b3f2;">IOC</span><span class="arrow">↗</span></div><div class="brand-name">IOC</div><div class="brand-sector">Sport · Olympic movement</div><div class="tags"><span class="tag">Marketing Cloud</span><span class="tag">Campaigns</span></div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(255,200,60,0.13); color:#ffd166;">BCA</span><span class="arrow">↗</span></div><div class="brand-name">BCA Europe</div><div class="brand-sector">Automotive · Europe</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(120,160,220,0.14); color:#9bbcf0;">VOL</span><span class="arrow">↗</span></div><div class="brand-name">Volvo</div><div class="brand-sector">Automotive</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(240,240,240,0.08); color:#e6e6e6;">ADI</span><span class="arrow">↗</span></div><div class="brand-name">Adidas</div><div class="brand-sector">Sportswear</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(70,150,230,0.14); color:#74b3f2;">IOC</span><span class="arrow">↗</span></div><div class="brand-name">IOC</div><div class="brand-sector">Sport · Olympic movement</div></div>
     </div>
   </div>
 </section>
@@ -391,7 +381,7 @@
     <p class="sec-label">Education</p>
     <div class="reveal">
       <div class="edu-item"><div><b>Master's Degree, Communication and Media Studies</b><small>ISCTE, Instituto Universitário de Lisboa</small></div></div>
-      <div class="edu-item"><div><b>Bachelor's Degree, Marketing and Advertising</b><small>IADE, Creative University, Lisbon</small></div><span class="yr">2018 – 2021</span></div>
+      <div class="edu-item"><div><b>Bachelor's Degree, Marketing and Advertising</b><small>IADE, Creative University, Lisbon</small></div></div>
     </div>
   </div>
 </section>
@@ -408,7 +398,7 @@
       </div>
       <div class="contact-links reveal">
         <a href="mailto:alexrogerio9788@gmail.com" class="contact-link"><span class="contact-icon">✉</span>alexrogerio9788@gmail.com</a>
-        <a href="https://www.linkedin.com/in/alexandre-santos-73b3491a3" target="_blank" rel="noopener" class="contact-link"><span class="contact-icon">in</span>linkedin.com/in/alexandre-santos</a>
+        <a href="https://www.linkedin.com/in/alexandre-santos-73b3491a3/" target="_blank" rel="noopener" class="contact-link"><span class="contact-icon">in</span>linkedin.com/in/alexandre-santos-73b3491a3</a>
         <div class="contact-link"><span class="contact-icon">⌖</span>Lisbon, Portugal</div>
       </div>
     </div>
