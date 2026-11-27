@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alexandre Santos | Lifecycle Marketing, CRM &amp; Marketing Automation</title>
+<meta name="description" content="Alexandre Santos, Lifecycle Marketing Manager in Lisbon. CRM and marketing automation in Salesforce Marketing Cloud, HubSpot, Klaviyo and Iterable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0e1116; --surface: #151a21; --surface-2: #1b212a;
+    --line: rgba(255,255,255,0.08); --line-strong: rgba(255,255,255,0.16);
+    --text: #eef0f3; --muted: #97a0ad; --dim: #5d6673;
+    --accent: #ff8a4c; --accent-soft: rgba(255,138,76,0.12); --accent-line: rgba(255,138,76,0.35);
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
+
+  /* NAV */
+  nav { position: fixed; inset: 0 0 auto 0; z-index: 50; background: rgba(14,17,22,0.82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .logo { font-family: var(--mono); font-size: 0.9rem; text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 1.7rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+
+  /* BUTTONS */
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.4rem; border-radius: 10px; font-size: 0.92rem; font-weight: 500; text-decoration: none; transition: transform .15s, background .2s, border-color .2s; }
+  .btn-primary { background: var(--accent); color: #1a0f08; }
+  .btn-primary:hover { transform: translateY(-1px); background: #ff9a63; }
+  .btn-ghost { border: 1px solid var(--line-strong); }
+  .btn-ghost:hover { border-color: var(--accent-line); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: flex; align-items: center; padding: 8rem 0 4rem; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -160px; right: -160px; width: 620px; height: 620px; background: radial-gradient(circle, rgba(255,138,76,0.09), transparent 65%); pointer-events: none; }
+  .hero .wrap { width: 100%; position: relative; }
+  .pill { display: inline-flex; white-space: nowrap; max-width: 100%; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.75rem; color: var(--accent); padding: 0.4rem 0.9rem; border: 1px solid var(--accent-line); border-radius: 2rem; background: var(--accent-soft); margin-bottom: 2rem; }
+  .pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(3.4rem, 8.5vw, 6.6rem); line-height: 0.95; letter-spacing: -0.01em; margin-bottom: 1.8rem; }
+  h1 em { color: var(--muted); }
+  .lede { font-size: 1.2rem; color: var(--muted); max-width: 40rem; margin-bottom: 2.4rem; }
+  .lede strong { color: var(--text); font-weight: 500; }
+  .ctas { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+  .stack { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+  .stack-label { font-family: var(--mono); font-size: 0.72rem; color: var(--dim); margin-right: 0.4rem; }
+  .stack span.chip { font-size: 0.85rem; padding: 0.35rem 0.8rem; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--surface); }
+  .scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 0.7rem; color: var(--dim); letter-spacing: 0.1em; }
+
+  /* SECTIONS */
+  section { padding: 6.5rem 0; }
+  section.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .sec-label { font-family: var(--mono); font-size: 0.75rem; color: var(--accent); letter-spacing: 0.06em; margin-bottom: 1rem; }
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.3rem, 4.4vw, 3.3rem); line-height: 1.05; margin-bottom: 1.3rem; }
+  h2 em { color: var(--muted); }
+  .sec-intro { color: var(--muted); max-width: 42rem; margin-bottom: 3rem; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4rem; align-items: center; }
+  .about-grid p { color: var(--muted); margin-bottom: 1.1rem; }
+  .about-grid p strong { color: var(--text); font-weight: 500; }
+  .about-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+  .stat-num.small { font-size: clamp(1.9rem, 3.2vw, 2.5rem); padding-top: 0.5rem; white-space: nowrap; }
+  .stat-card { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem; }
+  .stat-num { font-family: var(--serif); font-size: 3.2rem; line-height: 1; margin-bottom: 0.7rem; color: var(--accent); }
+  .stat-num sup { font-size: 1.4rem; vertical-align: top; margin-left: 2px; }
+  .stat-label { color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+
+  /* TOOLS (emphasis) */
+  .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .tool { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; display: flex; flex-direction: column; transition: border-color .2s, transform .2s; }
+  .tool:hover { border-color: var(--accent-line); transform: translateY(-2px); }
+  .tool-mark { width: 42px; height: 42px; border-radius: 10px; display: grid; place-items: center; font-family: var(--mono); font-size: 0.78rem; font-weight: 500; margin-bottom: 1.1rem; }
+  .tool h3 { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .tool p { color: var(--muted); font-size: 0.88rem; line-height: 1.5; flex: 1; margin-bottom: 1rem; }
+  .tool .where { font-family: var(--mono); font-size: 0.68rem; color: var(--dim); border-top: 1px solid var(--line); padding-top: 0.8rem; }
+  .tool.main { grid-column: span 2; }
+  .tool.main h3 { font-size: 1.25rem; }
+  .tool.full { grid-column: 1 / -1; }
+
+  /* EXPERIENCE */
+  .xp { border-top: 1px solid var(--line); }
+  .xp-row { display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; padding: 2.3rem 0; border-bottom: 1px solid var(--line); }
+  .xp-co { font-weight: 500; }
+  .xp-when { font-family: var(--mono); font-size: 0.78rem; color: var(--dim); margin-top: 0.2rem; }
+  .xp-role { font-size: 1.2rem; font-weight: 500; margin-bottom: 0.6rem; }
+  .xp-desc { color: var(--muted); margin-bottom: 1rem; max-width: 46rem; }
+  .xp-list { list-style: none; color: var(--muted); max-width: 46rem; }
+  .xp-list li { position: relative; padding-left: 1.2rem; margin-bottom: 0.45rem; }
+  .xp-list li::before { content: ''; position: absolute; left: 0; top: 0.7em; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .tag { font-family: var(--mono); font-size: 0.72rem; color: var(--muted); padding: 0.24rem 0.62rem; border: 1px solid var(--line); border-radius: 6px; }
+  .tag.accent { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
+
+  /* SKILLS */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
+  .skill-group { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 1.6rem; }
+  .skill-icon { font-size: 1.3rem; margin-bottom: 0.9rem; }
+  .skill-group h3 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+  .skill-item { display: flex; align-items: center; gap: 0.6rem; padding: 0.38rem 0; color: var(--muted); font-size: 0.9rem; }
+  .skill-item::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+  /* BRANDS */
+  .brands { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+  .brand { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.4rem; transition: border-color .2s, transform .2s; }
+  .brand:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+  .brand-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.1rem; }
+  .initials { font-family: var(--mono); font-size: 0.75rem; font-weight: 500; padding: 0.45rem 0.6rem; border-radius: 8px; }
+  .arrow { color: var(--dim); }
+  .brand-name { font-weight: 600; font-size: 1.02rem; margin-bottom: 0.15rem; }
+  .brand-sector { color: var(--dim); font-size: 0.8rem; margin-bottom: 0.9rem; }
+  .brand .tags .tag { font-size: 0.66rem; }
+  .group-title { font-family: var(--mono); font-size: 0.72rem; color: var(--dim); margin: 2.4rem 0 1rem; letter-spacing: 0.05em; }
+  .group-title:first-of-type { margin-top: 0; }
+
+  /* CERTS + EDU */
+  .certs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 5rem; }
+  .cert { display: flex; gap: 1rem; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem; }
+  .cert-icon { width: 40px; height: 40px; flex-shrink: 0; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 1rem; }
+  .cert b { display: block; font-weight: 500; font-size: 0.92rem; line-height: 1.35; }
+  .cert small { color: var(--dim); font-size: 0.8rem; }
+  .edu-item { display: flex; justify-content: space-between; gap: 1rem; padding: 1.2rem 0; border-bottom: 1px solid var(--line); }
+  .edu-item:first-of-type { border-top: 1px solid var(--line); }
+  .edu-item b { font-weight: 500; display: block; }
+  .edu-item small { color: var(--dim); }
+  .edu-item .yr { font-family: var(--mono); font-size: 0.78rem; color: var(--dim); white-space: nowrap; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: center; }
+  .contact-grid p { color: var(--muted); max-width: 30rem; margin-bottom: 2rem; }
+  .contact-links { display: grid; gap: 0.8rem; }
+  .contact-link { display: flex; align-items: center; gap: 0.9rem; padding: 1rem 1.2rem; border: 1px solid var(--line); border-radius: 10px; text-decoration: none; font-size: 0.92rem; background: var(--bg); transition: border-color .2s; }
+  a.contact-link:hover { border-color: var(--accent-line); }
+  .contact-icon { width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; background: var(--surface-2); color: var(--accent); font-size: 0.8rem; font-family: var(--mono); }
+
+  footer { border-top: 1px solid var(--line); padding: 1.8rem 0; }
+  footer .wrap { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--dim); font-family: var(--mono); }
+
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } html { scroll-behavior: auto; } }
+
+  @media (max-width: 960px) {
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .tools, .skills, .brands, .certs { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 1.25rem; }
+    .nav-links { display: none; }
+    .pill { font-family: var(--sans); font-size: 2.15vw; padding: 0.35rem 0.65rem; gap: 0.35rem; }
+    .pill::before { width: 4px; height: 4px; }
+    section { padding: 5rem 0; }
+    .xp-row { grid-template-columns: 1fr; gap: 0.8rem; }
+    .tools, .skills, .certs { grid-template-columns: 1fr; }
+    .tool.main, .tool.full { grid-column: auto; }
+    .brands { grid-template-columns: 1fr 1fr; }
+    .scroll { display: none; }
+    footer .wrap { flex-direction: column; gap: 0.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo">alexandre<span>.</span>santos</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#brands">Brands</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="pill">Lifecycle Marketing · CRM · Marketing Automation · Data-Driven Marketing</p>
+    <h1>Alexandre<br><em>Santos</em></h1>
+    <p class="lede" style="margin-bottom:1rem;">CRM &amp; Lifecycle Marketing professional based in Lisbon, specialising in marketing automation and data-driven customer journeys. I turn customer data into personalised <strong>email, SMS and automation programmes</strong> that drive engagement, retention and measurable business growth.</p>
+    <p class="lede">With hands-on expertise in Salesforce Marketing Cloud, HubSpot, Klaviyo and Iterable, I bring agency, consulting and in-house experience across multiple industries.</p>
+    <div class="ctas">
+      <a href="#contact" class="btn btn-primary">Get in touch</a>
+      <a href="#experience" class="btn btn-ghost">View experience ↓</a>
+    </div>
+  </div>
+  <span class="scroll">SCROLL</span>
+</header>
+
+<!-- ABOUT -->
+<section id="about" class="alt">
+  <div class="wrap">
+    <p class="sec-label">About</p>
+    <div class="about-grid">
+      <div class="reveal">
+        <h2>Marketing roots.<br><em>Data-driven delivery.</em></h2>
+        <p>I studied marketing, advertising and communication, and found my place where marketing meets technology. My focus is turning business requirements into transactional and commercial marketing campaigns, backed by solid data and technical know-how.</p>
+        <p>Based in Lisbon, working across European and global markets.</p>
+      </div>
+      <div class="about-stats reveal">
+        <div class="stat-card"><div class="stat-num">4+</div><div class="stat-label">Years in CRM and marketing automation</div></div>
+        <div class="stat-card"><div class="stat-num">4<span style="font-size:0.55em;">×</span></div><div class="stat-label">Certified in Salesforce and HubSpot</div></div>
+        <div class="stat-card"><div class="stat-num small">B2B<span style="font-size:0.5em;">+</span>B2C</div><div class="stat-label">CRM and lifecycle experience on both sides</div></div>
+        <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Perspectives: agency, consulting and client-side</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="wrap">
+    <p class="sec-label">Tools</p>
+    <h2>The tools behind my work.</h2>
+    <p class="sec-intro">The marketing automation platforms I've used in real programmes, plus the tools I use for reporting and for working with the wider team.</p>
+    <div class="tools">
+      <div class="tool main reveal">
+        <div class="tool-mark" style="background: rgba(0,161,224,0.14); color: #4cc3f0;">SFMC</div>
+        <h3>Salesforce Marketing Cloud</h3>
+        <p>Four years in it. Journey Builder, Automation Studio, SQL in Data Extensions, AMPscript, Content Builder, CloudPages and Data Cloud segments. Certified Email Specialist.</p>
+      </div>
+      <div class="tool main reveal">
+        <div class="tool-mark" style="background: rgba(110,90,240,0.16); color: #a596ff;">ITR</div>
+        <h3>Iterable</h3>
+        <p>Journeys, behavioural segments, Handlebars templates, catalog data and holdout tests for three brands and 33 locales.</p>
+      </div>
+      <div class="tool reveal">
+        <div class="tool-mark" style="background: rgba(255,122,89,0.15); color: #ff8f72;">HS</div>
+        <h3>HubSpot</h3>
+        <p>Workflows, lists and CRM setup for client projects. Email and SMS journeys built on email best practices, plus reporting on how they performed. HubSpot certified.</p>
+      </div>
+      <div class="tool reveal">
+        <div class="tool-mark" style="background: rgba(240,240,240,0.08); color: #e6e6e6;">KL</div>
+        <h3>Klaviyo</h3>
+        <p>Flows and segmented campaigns for e-commerce clients, built on Shopify store data.</p>
+      </div>
+      <div class="tool reveal">
+        <div class="tool-mark" style="background: rgba(242,200,17,0.14); color: #f2c811;">PBI</div>
+        <h3>Power BI</h3>
+        <p>Channel reporting: bookings, revenue and campaign performance, compared year on year.</p>
+      </div>
+      <div class="tool reveal">
+        <div class="tool-mark" style="background: rgba(232,113,10,0.15); color: #f39a4a;">GA</div>
+        <h3>Google Analytics</h3>
+        <p>Following email traffic through to the site and checking what it converts into.</p>
+      </div>
+      <div class="tool main reveal">
+        <div class="tool-mark" style="background: rgba(0,161,224,0.10); color: #7fd3f5;">SF</div>
+        <h3>Salesforce CRM &amp; Data Cloud</h3>
+        <p>Some hands-on work in core Salesforce alongside Marketing Cloud: the CRM data and records that feed the campaigns, plus Data Cloud to build the segments used in Marketing Cloud.</p>
+      </div>
+      <div class="tool reveal">
+        <div class="tool-mark" style="background: rgba(38,132,255,0.15); color: #6aa8ff;">JR</div>
+        <h3>Jira</h3>
+        <p>Tracking campaign and platform tasks with marketing and development teams.</p>
+      </div>
+      <div class="tool reveal">
+        <div class="tool-mark" style="background: rgba(23,92,200,0.18); color: #8db4f0;">CF</div>
+        <h3>Confluence</h3>
+        <p>Campaign briefs, process notes and platform documentation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="alt">
+  <div class="wrap">
+    <p class="sec-label">Experience</p>
+    <div class="xp">
+      <div class="xp-row reveal">
+        <div><div class="xp-co">Auto Europe Group</div><div class="xp-when">Feb 2026 – Present</div></div>
+        <div>
+          <div class="xp-role">Lifecycle Marketing Manager</div>
+          <ul class="xp-list"><li>Manage the CRM and Marketing Automation program in Iterable across 33 locales and multiple brands.</li><li>Design and build automated customer journeys.</li><li>Build segmentation based on customer behavior and booking history.</li><li>Create dynamic, personalized emails using HTML and conditional logic.</li><li>Run A/B and holdout tests to measure impact on bookings and profit.</li><li>Analyze performance and create reports using Power BI.</li><li>Look after audience data, suppression lists and email deliverability.</li><li>Run B2B communications for travel agents and partners.</li></ul>
+        </div>
+      </div>
+      <div class="xp-row reveal">
+        <div><div class="xp-co">Wise Pirates</div><div class="xp-when">Sep 2025 – Feb 2026</div></div>
+        <div>
+          <div class="xp-role">Marketing Automation Consultant</div>
+          <ul class="xp-list"><li>Worked on Marketing Automation and CRM projects for clients in different industries, using Salesforce Marketing Cloud, HubSpot and Klaviyo.</li><li>Built and optimized email, SMS and push journeys in Salesforce Marketing Cloud.</li><li>Created SQL segmentations and automations in Automation Studio and Journey Builder.</li><li>Developed and tested HTML and AMPscript emails.</li><li>Created reports and dashboards to track campaign performance.</li></ul>
+        </div>
+      </div>
+      <div class="xp-row reveal">
+        <div><div class="xp-co">BCA Europe</div><div class="xp-when">Sep 2024 – Sep 2025</div></div>
+        <div>
+          <div class="xp-role">Marketing Cloud Specialist</div>
+          <ul class="xp-list"><li>Maintained and optimized Salesforce Marketing Cloud journeys, landing pages and content.</li><li>Built audience lists with SQL and Data Cloud.</li><li>Improved automated flows and created personalized HTML templates.</li><li>Supported European marketing teams on the platform.</li></ul>
+        </div>
+      </div>
+      <div class="xp-row reveal">
+        <div><div class="xp-co">VML MAP</div><div class="xp-when">Sep 2022 – Sep 2024</div></div>
+        <div>
+          <div class="xp-role">Senior Campaign Specialist</div>
+          <ul class="xp-list"><li>Ran CRM and automation campaigns for Volvo, IOC and Adidas.</li><li>Managed journeys in Journey Builder and Automation Studio.</li><li>Built HTML templates, SQL segments and AMPscript personalization in Salesforce Marketing Cloud.</li><li>Did QA, A/B testing and performance analysis.</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <p class="sec-label">Skills</p>
+    <h2>What I bring to a team.</h2>
+    <p class="sec-intro">A combination of commercial thinking, technical delivery and cross-functional collaboration.</p>
+    <div class="skills">
+      <div class="skill-group reveal"><div class="skill-icon">✉</div><h3>CRM &amp; Lifecycle</h3>
+        <div class="skill-item">Customer journeys</div><div class="skill-item">API integrations</div><div class="skill-item">Segmentation</div><div class="skill-item">Email, SMS &amp; push</div><div class="skill-item">Newsletters &amp; triggers</div><div class="skill-item">CRM platform administration</div><div class="skill-item">B2B email</div><div class="skill-item">GDPR rules &amp; consent</div></div>
+      <div class="skill-group reveal"><div class="skill-icon">⚖</div><h3>Reporting &amp; Analysis</h3>
+        <div class="skill-item">Reporting &amp; KPI dashboards</div><div class="skill-item">Business analysis</div><div class="skill-item">YoY performance</div><div class="skill-item">A/B testing</div><div class="skill-item">Holdout groups</div></div>
+      <div class="skill-group reveal"><div class="skill-icon">⌘</div><h3>Data, Code &amp; Platforms</h3>
+        <div class="skill-item">SQL</div><div class="skill-item">AMPscript (SFMC)</div><div class="skill-item">Email personalization</div><div class="skill-item">Data Cloud segments</div><div class="skill-item">HubSpot workflows &amp; lists</div><div class="skill-item">Klaviyo flows &amp; Shopify data</div><div class="skill-item">HTML / CSS &amp; MJML</div></div>
+      <div class="skill-group reveal"><div class="skill-icon">◎</div><h3>Marketing Strategy</h3>
+        <div class="skill-item">Lifecycle planning</div><div class="skill-item">Customer engagement &amp; retention</div><div class="skill-item">Audience strategy</div><div class="skill-item">Multi-market communications</div><div class="skill-item">Campaign performance optimisation</div></div>
+      <div class="skill-group reveal"><div class="skill-icon">✓</div><h3>Campaign Operations</h3>
+        <div class="skill-item">Campaign briefs &amp; execution</div><div class="skill-item">Email quality assurance</div><div class="skill-item">Dynamic content &amp; personalisation</div><div class="skill-item">Deliverability considerations</div><div class="skill-item">Documentation &amp; testing</div></div>
+      <div class="skill-group reveal"><div class="skill-icon">↔</div><h3>Collaboration</h3>
+        <div class="skill-item">Stakeholder communication</div><div class="skill-item">Product owner &amp; developer alignment</div><div class="skill-item">Jira ticket management</div><div class="skill-item">Cross-functional campaign delivery</div><div class="skill-item">Agency &amp; client-side collaboration</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands" class="alt">
+  <div class="wrap">
+    <p class="sec-label">Brands</p>
+    <h2>Brands I've worked for.</h2>
+    <p class="sec-intro">From car rental to telecom, from pet care to the Olympic movement. B2C and B2B, in Portugal and across Europe.</p>
+
+    <p class="group-title">AUTO EUROPE GROUP</p>
+    <div class="brands">
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(79,160,255,0.14); color:#6fb0ff;">AE</span><span class="arrow">↗</span></div><div class="brand-name">Auto Europe</div><div class="brand-sector">Travel · Car rental · Global</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(255,170,60,0.14); color:#ffb85c;">DA</span><span class="arrow">↗</span></div><div class="brand-name">DriveAway</div><div class="brand-sector">Travel · Car rental · AU/NZ</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(230,80,90,0.14); color:#f07a84;">CR8</span><span class="arrow">↗</span></div><div class="brand-name">Car Rental 8</div><div class="brand-sector">Travel · Car rental</div></div>
+    </div>
+
+    <p class="group-title">WISE PIRATES CLIENTS</p>
+    <div class="brands">
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(80,200,170,0.14); color:#5fd6b8;">NOS</span><span class="arrow">↗</span></div><div class="brand-name">NOS</div><div class="brand-sector">Telecom · Portugal</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(180,100,180,0.15); color:#d08ad0;">P&amp;C</span><span class="arrow">↗</span></div><div class="brand-name">Perfumes &amp; Companhia</div><div class="brand-sector">Beauty retail · Portugal</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(200,160,110,0.15); color:#d9b88a;">GB</span><span class="arrow">↗</span></div><div class="brand-name">Grupo Brodheim</div><div class="brand-sector">Footwear retail · Portugal</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(150,110,220,0.15); color:#b597f0;">UVA</span><span class="arrow">↗</span></div><div class="brand-name">UVA</div><div class="brand-sector">Online wine shop · Portugal</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(240,120,80,0.14); color:#f39a78;">SAC</span><span class="arrow">↗</span></div><div class="brand-name">Saccor</div><div class="brand-sector">Fashion · Portugal</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(240,150,190,0.14); color:#f3a5c6;">PLU</span><span class="arrow">↗</span></div><div class="brand-name">Pluricosmética</div><div class="brand-sector">Cosmetics · Portugal</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(220,60,60,0.14); color:#f07878;">PUR</span><span class="arrow">↗</span></div><div class="brand-name">Purina</div><div class="brand-sector">Pet care · Nestlé</div></div>
+    </div>
+
+    <p class="group-title">BCA EUROPE &amp; VML</p>
+    <div class="brands">
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(255,200,60,0.13); color:#ffd166;">BCA</span><span class="arrow">↗</span></div><div class="brand-name">BCA Europe</div><div class="brand-sector">Automotive · Europe</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(120,160,220,0.14); color:#9bbcf0;">VOL</span><span class="arrow">↗</span></div><div class="brand-name">Volvo</div><div class="brand-sector">Automotive</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(240,240,240,0.08); color:#e6e6e6;">ADI</span><span class="arrow">↗</span></div><div class="brand-name">Adidas</div><div class="brand-sector">Sportswear</div></div>
+      <div class="brand reveal"><div class="brand-top"><span class="initials" style="background: rgba(70,150,230,0.14); color:#74b3f2;">IOC</span><span class="arrow">↗</span></div><div class="brand-name">IOC</div><div class="brand-sector">Sport · Olympic movement</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS + EDUCATION -->
+<section id="certifications">
+  <div class="wrap">
+    <p class="sec-label">Certifications</p>
+    <div class="certs">
+      <div class="cert reveal"><div class="cert-icon">☁</div><div><b>Marketing Cloud Email Specialist</b><small>Salesforce</small></div></div>
+      <div class="cert reveal"><div class="cert-icon">✦</div><div><b>AI Associate</b><small>Salesforce</small></div></div>
+      <div class="cert reveal"><div class="cert-icon">✉</div><div><b>Email Marketing</b><small>HubSpot Academy</small></div></div>
+      <div class="cert reveal"><div class="cert-icon">↻</div><div><b>Inbound Marketing</b><small>HubSpot Academy</small></div></div>
+    </div>
+    <p class="sec-label">Education</p>
+    <div class="reveal">
+      <div class="edu-item"><div><b>Master's Degree, Communication and Media Studies</b><small>ISCTE, Instituto Universitário de Lisboa</small></div></div>
+      <div class="edu-item"><div><b>Bachelor's Degree, Marketing and Advertising</b><small>IADE, Creative University, Lisbon</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="alt">
+  <div class="wrap">
+    <p class="sec-label">Contact</p>
+    <div class="contact-grid">
+      <div class="reveal">
+        <h2>Let's talk.</h2>
+        <p>Looking for someone to help your business, or your client's, grow through clean data, campaigns people want to open and analysis that ties it all back to revenue? Whether it's a CRM role or a project, I'd be glad to hear from you.</p>
+        <a href="mailto:alexrogerio9788@gmail.com" class="btn btn-primary">Send an email →</a>
+      </div>
+      <div class="contact-links reveal">
+        <a href="mailto:alexrogerio9788@gmail.com" class="contact-link"><span class="contact-icon">✉</span>alexrogerio9788@gmail.com</a>
+        <a href="https://www.linkedin.com/in/alexandre-santos-73b3491a3/" target="_blank" rel="noopener" class="contact-link"><span class="contact-icon">in</span>linkedin.com/in/alexandre-santos-73b3491a3</a>
+        <div class="contact-link"><span class="contact-icon">⌖</span>Lisbon, Portugal</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>© 2026 Alexandre Santos</span><span>Lifecycle · CRM · Marketing Automation</span></div>
+</footer>
+
+<script>
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.1 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>
